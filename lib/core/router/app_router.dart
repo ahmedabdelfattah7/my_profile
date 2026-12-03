@@ -1,62 +1,27 @@
-import 'package:ahmed_abdelfattah/core/router/fade_slide_transition_page.dart';
-import 'package:ahmed_abdelfattah/views/about/about_screen.dart';
-import 'package:ahmed_abdelfattah/views/contact/contact_screen.dart';
-import 'package:ahmed_abdelfattah/views/experience/experience_screen.dart';
-import 'package:ahmed_abdelfattah/views/home/home_screen.dart';
-import 'package:ahmed_abdelfattah/views/projects/projects_screen.dart';
-import 'package:ahmed_abdelfattah/views/shared/page_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:ahmed_abdelfattah/models/portfolio_section.dart';
+import 'package:ahmed_abdelfattah/views/portfolio/portfolio_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
-final _rootNavigatorKey = GlobalKey<NavigatorState>();
-final _shellNavigatorKey = GlobalKey<NavigatorState>();
+/// Every section has its own URL, but all of them build the same page.
+/// The shared page key keeps one `PortfolioPage` state alive across route
+/// changes, so changing the URL scrolls instead of rebuilding.
+const ValueKey<String> _portfolioPageKey = ValueKey('portfolio');
 
-final appRouter = GoRouter(
-  navigatorKey: _rootNavigatorKey,
-  initialLocation: '/',
+final GoRouter appRouter = GoRouter(
+  debugLogDiagnostics: kDebugMode,
+  redirect: (context, state) {
+    final known = PortfolioSection.fromPath(state.uri.path) != null;
+    return known ? null : PortfolioSection.home.path;
+  },
   routes: [
-    ShellRoute(
-      navigatorKey: _shellNavigatorKey,
-      builder: (context, state, child) {
-        return PageLayout(child: child);
-      },
-      routes: [
-        GoRoute(
-          path: '/',
-          pageBuilder: (context, state) => FadeSlideTransitionPage(
-            key: state.pageKey,
-            child: const HomeScreen(),
-          ),
+    for (final section in PortfolioSection.values)
+      GoRoute(
+        path: section.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: _portfolioPageKey,
+          child: PortfolioPage(section: section),
         ),
-        GoRoute(
-          path: '/projects',
-          pageBuilder: (context, state) => FadeSlideTransitionPage(
-            key: state.pageKey,
-            child: const ProjectsScreen(),
-          ),
-        ),
-        GoRoute(
-          path: '/experience',
-          pageBuilder: (context, state) => FadeSlideTransitionPage(
-            key: state.pageKey,
-            child: const ExperienceScreen(),
-          ),
-        ),
-        GoRoute(
-          path: '/about',
-          pageBuilder: (context, state) => FadeSlideTransitionPage(
-            key: state.pageKey,
-            child: const AboutScreen(),
-          ),
-        ),
-        GoRoute(
-          path: '/contact',
-          pageBuilder: (context, state) => FadeSlideTransitionPage(
-            key: state.pageKey,
-            child: const ContactScreen(),
-          ),
-        ),
-      ],
-    ),
+      ),
   ],
 );

@@ -1,95 +1,65 @@
 import 'package:ahmed_abdelfattah/core/constants/app_assets.dart';
 import 'package:ahmed_abdelfattah/core/constants/app_strings.dart';
-import 'package:ahmed_abdelfattah/utils/hover_extensions.dart';
-import 'package:ahmed_abdelfattah/utils/responsive_helper.dart';
+import 'package:ahmed_abdelfattah/data/portfolio_data.dart';
+import 'package:ahmed_abdelfattah/views/experience/widgets/experience_tile.dart';
 import 'package:flutter/material.dart';
 
+/// Portrait, education and volunteering.
 class ProfileSection extends StatelessWidget {
   const ProfileSection({super.key});
+
+  static const double _maxPhotoWidth = 320;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isMobile = context.isMobile;
-    final imageSize = context.responsive<double>(
-      mobile: 180,
-      tablet: 220,
-      desktop: MediaQuery.of(context).size.width < 1200 ? 200 : 250,
-    );
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
 
     return Column(
-      crossAxisAlignment:
-          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Align(
-          child: HoverScaleWidget(
-            child: Container(
-              width: imageSize,
-              height: imageSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: theme.colorScheme.primary,
-                  width: 4,
-                ),
-                image: const DecorationImage(
-                  image: AssetImage(AppAssets.profileImage),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _maxPhotoWidth),
+          child: AspectRatio(
+            aspectRatio: 4 / 5,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: ColoredBox(
+                // The portrait is a transparent cutout; give it a tile.
+                color: theme.colorScheme.surfaceContainerHighest,
+                child: Image.asset(
+                  AppAssets.profileImage,
                   fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
+                  cacheWidth: (_maxPhotoWidth * pixelRatio).round(),
+                  semanticLabel: 'Portrait of ${AppStrings.name}',
                 ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 32),
-        Text(
-          'Summary',
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontSize: context.responsive<double>(
-              mobile: 18,
-              tablet: 22,
-              desktop: 26,
-            ),
-          ),
-        ),
+        const SizedBox(height: 40),
+        const _Label('Education'),
         const SizedBox(height: 12),
-        Text(
-          AppStrings.summary,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            height: 1.65,
-            fontSize: context.responsive<double>(
-              mobile: 14,
-              tablet: 15,
-              desktop: 16,
-            ),
-          ),
-          textAlign: isMobile ? TextAlign.center : TextAlign.start,
-        ),
-        const SizedBox(height: 28),
-        Text(
-          'Education',
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontSize: context.responsive<double>(
-              mobile: 18,
-              tablet: 22,
-              desktop: 26,
-            ),
-          ),
-        ),
+        Text(PortfolioData.educationDegree, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text(PortfolioData.educationSchool, style: theme.textTheme.bodySmall),
+        const SizedBox(height: 40),
+        const _Label('Volunteering & leadership'),
         const SizedBox(height: 12),
-        Text(
-          AppStrings.education,
-          style: theme.textTheme.bodyLarge?.copyWith(
-            height: 1.65,
-            fontSize: context.responsive<double>(
-              mobile: 14,
-              tablet: 15,
-              desktop: 16,
-            ),
-          ),
-          textAlign: isMobile ? TextAlign.center : TextAlign.start,
-        ),
+        const ExperienceDetails(experience: PortfolioData.volunteering),
       ],
     );
   }
 }
 
+class _Label extends StatelessWidget {
+  const _Label(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(text, style: Theme.of(context).textTheme.labelSmall);
+  }
+}

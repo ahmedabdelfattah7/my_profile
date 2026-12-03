@@ -1,34 +1,33 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class UrlLauncherHelper {
-  UrlLauncherHelper._();
+abstract final class UrlLauncherHelper {
+  static const Set<String> _allowedSchemes = {'https', 'mailto', 'tel'};
 
-  static Future<void> openUrl(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else {
-      // Handle error gently or log it
-      debugPrint('Could not launch $url');
+  static Future<void> openUrl(String url) => _launch(Uri.tryParse(url));
+
+  static Future<void> openEmail(String email) =>
+      _launch(Uri(scheme: 'mailto', path: email));
+
+  static Future<void> openPhone(String phone) =>
+      _launch(Uri(scheme: 'tel', path: phone.replaceAll(' ', '')));
+
+  static Future<void> _launch(Uri? uri) async {
+    if (uri == null || !_allowedSchemes.contains(uri.scheme)) {
+      debugPrint('Refusing to open a link with an unexpected scheme');
+      return;
     }
-  }
-
-  static Future<void> openEmail(String email) async {
-    final uri = Uri.parse('mailto:$email');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else {
-      debugPrint('Could not launch email $email');
-    }
-  }
-
-  static Future<void> openPhone(String phone) async {
-    final uri = Uri.parse('tel:$phone');
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    } else {
-      debugPrint('Could not launch phone $phone');
+    try {
+      final launched = await launchUrl(
+        uri,
+        mode: uri.scheme == 'https'
+            ? LaunchMode.externalApplication
+            : LaunchMode.platformDefault,
+      );
+      if (!launched) debugPrint('Could not open ${uri.scheme} link');
+    } on PlatformException catch (error) {
+      debugPrint('Could not open ${uri.scheme} link: ${error.code}');
     }
   }
 }

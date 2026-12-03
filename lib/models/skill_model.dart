@@ -1,9 +1,6 @@
-import 'package:flutter/widgets.dart';
+class SkillGroup {
+  const SkillGroup({required this.name, required this.skills});
 
-class SkillModel {
-
-  const SkillModel({required this.name, required this.category, this.icon});
   final String name;
-  final IconData? icon;
-  final String category;
+  final List<String> skills;
 }

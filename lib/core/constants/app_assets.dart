@@ -1,11 +1,5 @@
-class AppAssets {
-  AppAssets._();
-
-  // Images
+abstract final class AppAssets {
   static const String profileImage = 'assets/images/profile.png';
-
-  // Lottie
-  static const String codingAnimation = 'assets/lottie/coding.json';
-  static const String scrollAnimation = 'assets/lottie/scroll_down.json';
-  static const String loadingAnimation = 'assets/lottie/loading.json';
+  static const String appleLogo = 'assets/images/apple_logo.svg';
+  static const String playStoreLogo = 'assets/images/play_store_logo.svg';
 }
