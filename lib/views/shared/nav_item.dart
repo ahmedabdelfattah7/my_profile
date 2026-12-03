@@ -1,67 +1,138 @@
-import 'package:ahmed_abdelfattah/controllers/navigation_controller.dart';
-import 'package:ahmed_abdelfattah/utils/hover_extensions.dart';
+import 'package:ahmed_abdelfattah/core/theme/app_motion.dart';
+import 'package:ahmed_abdelfattah/models/portfolio_section.dart';
+import 'package:ahmed_abdelfattah/views/shared/hoverable.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-class NavItem extends ConsumerWidget {
-
+/// One node of the navigation's widget tree: a guide line, the section's
+/// label and its number. The active node is selected like in DevTools.
+class NavItem extends StatelessWidget {
   const NavItem({
-    required this.index, required this.title, required this.route, required this.isActive, super.key,
+    required this.section,
+    required this.isActive,
+    required this.isLast,
+    required this.onTap,
+    super.key,
   });
-  final int index;
-  final String title;
-  final String route;
+
+  final PortfolioSection section;
   final bool isActive;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final color = isActive
-        ? theme.colorScheme.onSurface
-        : theme.colorScheme.onSurface.withValues(alpha: 0.5);
+  /// The last child ends its guide line with a corner.
+  final bool isLast;
+  final VoidCallback onTap;
 
-    return InkWell(
-      onTap: () {
-        ref.read(navigationControllerProvider.notifier).state = index;
-        context.go(route);
-        // If it's a mobile drawer, close it
-        if (Scaffold.of(context).isDrawerOpen) {
-          Navigator.of(context).pop();
-        }
-      },
-      hoverColor: Colors.transparent,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
-      child: HoverScaleWidget(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (isActive)
-              Container(
-                margin: const EdgeInsets.only(right: 12),
-                height: 2,
-                width: 30,
-                color: theme.colorScheme.primary,
-              ),
-            Text(
-              '0${index + 1}',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: color,
-                fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-              ),
+  static const double height = 36;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Semantics(
+      selected: isActive,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        hoverColor: Colors.transparent,
+        child: Hoverable(
+          builder: (context, hovered, _) => SizedBox(
+            height: height,
+            child: Row(
+              children: [
+                CustomPaint(
+                  size: const Size(24, height),
+                  painter: _TreeGuidePainter(
+                    color: colors.outlineVariant,
+                    isLast: isLast,
+                  ),
+                ),
+                Expanded(
+                  child: AnimatedContainer(
+                    duration: AppMotion.fast,
+                    curve: AppMotion.ease,
+                    height: 32,
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 10,
+                      end: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isActive
+                          ? colors.surfaceContainerHighest
+                          : hovered
+                          ? colors.surfaceContainerHighest.withValues(
+                              alpha: 0.5,
+                            )
+                          : colors.surfaceContainerHighest.withValues(
+                              alpha: 0,
+                            ),
+                      borderRadius: BorderRadius.circular(8),
+                      border: BorderDirectional(
+                        start: BorderSide(
+                          color: isActive
+                              ? colors.primary
+                              : colors.primary.withValues(alpha: 0),
+                          width: 2,
+                        ),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            section.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: isActive || hovered
+                                  ? colors.onSurface
+                                  : colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          section.number,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: isActive ? colors.secondary : colors.outline,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-            Text(
-              title,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                color: color,
-                fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// Draws `├─` or `└─` as hairlines, so the guides join across rows.
+class _TreeGuidePainter extends CustomPainter {
+  const _TreeGuidePainter({required this.color, required this.isLast});
+
+  final Color color;
+  final bool isLast;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    const x = 8.5;
+    final midY = size.height / 2;
+    canvas
+      ..drawLine(
+        const Offset(x, 0),
+        Offset(x, isLast ? midY : size.height),
+        paint,
+      )
+      ..drawLine(Offset(x, midY), Offset(size.width - 2, midY), paint);
+  }
+
+  @override
+  bool shouldRepaint(_TreeGuidePainter oldDelegate) =>
+      color != oldDelegate.color || isLast != oldDelegate.isLast;
 }
