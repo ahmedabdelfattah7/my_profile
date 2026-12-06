@@ -127,7 +127,10 @@ abstract final class PortfolioData {
   ];
 
   static const List<SkillGroup> skills = [
-    SkillGroup(name: 'Languages & frameworks', skills: ['Dart', 'Flutter SDK']),
+    SkillGroup(
+      name: 'Languages & frameworks',
+      skills: ['Dart', 'Flutter SDK', 'Swift', 'SwiftUI'],
+    ),
     SkillGroup(
       name: 'Architecture & patterns',
       skills: [
