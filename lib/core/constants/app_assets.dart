@@ -14,5 +14,6 @@ abstract final class AppAssets {
   static const String kitchCover = '$_projects/kitch.png';
   static const String kitchCooksCover = '$_projects/kitch_cooks.png';
   static const String followMetricCover = '$_projects/follow_metric.png';
+  static const String masarCover = '$_projects/masar.png';
   static const String betterHiveCover = '$_projects/better_hive.png';
 }

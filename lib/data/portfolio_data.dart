@@ -110,6 +110,13 @@ abstract final class PortfolioData {
           'https://play.google.com/store/apps/details?id=com.tuba.pay.company',
     ),
     ProjectModel(
+      name: 'Masar',
+      description:
+          'Job search and recruitment app connecting job seekers with employers: job discovery with advanced filters, professional profiles, and vacancy posting for employers.',
+      cover: AppAssets.masarCover,
+      appStoreUrl: 'https://apps.apple.com/eg/app/masari/id6478172238',
+    ),
+    ProjectModel(
       name: 'Kitch Cooks',
       kind: 'Web app',
       isInDevelopment: true,
