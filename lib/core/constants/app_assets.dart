@@ -1,5 +1,15 @@
+/// Image paths. The photos and project covers are placeholders until the
+/// real images replace the files at the same paths.
 abstract final class AppAssets {
-  static const String profileImage = 'assets/images/profile.png';
-  static const String appleLogo = 'assets/images/apple_logo.svg';
-  static const String playStoreLogo = 'assets/images/play_store_logo.svg';
+  static const String heroPhoto = 'assets/images/me/hero.png';
+  static const String aboutPhoto = 'assets/images/me/about.png';
+
+  static const String _projects = 'assets/images/projects';
+  static const String myTubaCover = '$_projects/my_tuba.png';
+  static const String tubaBusinessCover = '$_projects/tuba_business.png';
+  static const String tubaPayCover = '$_projects/tubapay.png';
+  static const String kitchCover = '$_projects/kitch.png';
+  static const String kitchCooksCover = '$_projects/kitch_cooks.png';
+  static const String followMetricCover = '$_projects/follow_metric.png';
+  static const String betterHiveCover = '$_projects/better_hive.png';
 }

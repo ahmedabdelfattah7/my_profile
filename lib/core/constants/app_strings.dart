@@ -1,6 +1,7 @@
 /// Identity and contact details, taken from the CV.
 abstract final class AppStrings {
   static const String name = 'Ahmed Abdelfattah';
+  static const String firstName = 'Ahmed';
   static const String title = 'Mobile Software Engineer · Flutter Developer';
   static const String email = 'ahmadabdelfattahahmad97@gmail.com';
   static const String phone = '+20 155 076 9320';
@@ -25,13 +26,7 @@ abstract final class AppStrings {
   static const String availability =
       "I'm available for freelancing and full-time roles.";
 
-  static const String terminalJoke = r'''
-$ sudo hack --time "2 hours before deadline"
-
-> Working under pressure... ⏰
-> [SYSTEM] Miracle completed.
-> [WARN] Stack overflow on port 8080.
-> Boss: "Is this stable?"
-> "It works on my machine... and that's all that matters."
-''';
+  /// WhatsApp chat link built from [phone].
+  static String get whatsappUrl =>
+      'https://wa.me/${phone.replaceAll(RegExp(r'\D'), '')}';
 }

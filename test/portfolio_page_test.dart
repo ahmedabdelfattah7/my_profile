@@ -1,7 +1,7 @@
 import 'package:ahmed_abdelfattah/app.dart';
 import 'package:ahmed_abdelfattah/core/router/app_router.dart';
 import 'package:ahmed_abdelfattah/data/portfolio_data.dart';
-import 'package:ahmed_abdelfattah/views/shared/nav_item.dart';
+import 'package:ahmed_abdelfattah/views/portfolio/widgets/pill_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,129 +19,121 @@ Future<void> _pumpApp(
   await tester.pumpAndSettle();
 }
 
-/// Top of [finder] relative to the scroll viewport's top edge.
+/// Top of [finder] in window coordinates.
 double _topOf(WidgetTester tester, Finder finder) =>
     tester.getTopLeft(finder).dy;
+
+/// A link in the navigation bar, as opposed to the same label elsewhere.
+Finder _navLink(String label) => find.descendant(
+  of: find.byType(PillNavBar),
+  matching: find.text(label),
+);
+
+/// Where a section title lands after navigation: just under the bar.
+final Matcher _belowNavBar = inInclusiveRange(PillNavBar.height, 260);
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
   setUp(() => appRouter.go('/'));
 
-  testWidgets('renders every section with CV content and no Mid-level title', (
-    tester,
-  ) async {
+  testWidgets('renders every section with CV content', (tester) async {
     await _pumpApp(tester);
 
     expect(find.text('Ahmed Abdelfattah'), findsWidgets);
-    expect(
-      find.text('Mobile Software Engineer · Flutter Developer'),
-      findsOneWidget,
-    );
+    expect(find.text('Available for hire'), findsOneWidget);
     expect(find.textContaining('Mid-level'), findsNothing);
     expect(find.textContaining('Mid-Level'), findsNothing);
-
     for (final title in [
-      'Selected work',
-      "Where I've worked",
-      'About me',
-      "Let's work together",
+      'Featured projects',
+      'What I work with',
+      'My Experience',
+      'About Me',
+      'Ready to build your next app?',
     ]) {
       expect(find.text(title), findsOneWidget);
     }
-    for (final project in PortfolioData.projects) {
-      expect(find.text(project.name), findsWidgets);
-    }
-    expect(find.text('IEEE Victoris 4.0'), findsOneWidget);
-    expect(find.text('In development'), findsOneWidget);
-    expect(find.text('View preview'), findsOneWidget);
 
-    // Kitch is a role without dates; Tuba leads.
-    expect(find.textContaining('Jul 2025'), findsNothing);
+    // Every skill group is a tile.
+    for (final group in PortfolioData.skills) {
+      expect(find.text(group.name), findsOneWidget);
+    }
+
+    // Tuba leads; Kitch is a role without dates.
     expect(PortfolioData.experience.first.company, 'Tuba');
+    expect(find.text('Flutter Developer at Kitch'), findsOneWidget);
     final kitch = PortfolioData.experience.singleWhere(
       (role) => role.company == 'Kitch',
     );
     expect(kitch.period, isNull);
-    expect(kitch.isCurrent, isFalse);
+    expect(find.text('Remote'), findsWidgets);
+    expect(find.text('30,000+ active users'), findsOneWidget);
+  });
+
+  testWidgets('"Check more projects" reveals the rest of the apps', (
+    tester,
+  ) async {
+    await _pumpApp(tester);
+    final featured = PortfolioData.projects.where((p) => p.isFeatured);
+    final more = PortfolioData.projects.where((p) => !p.isFeatured);
+
+    for (final project in featured) {
+      expect(find.text(project.name), findsOneWidget);
+    }
+    for (final project in more) {
+      expect(find.text(project.name), findsNothing);
+    }
+
+    final toggle = find.text('Check more projects');
+    await tester.ensureVisible(toggle);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+
+    for (final project in more) {
+      expect(find.text(project.name), findsOneWidget);
+    }
+    expect(find.text('In development'), findsOneWidget);
+    expect(find.text('View preview'), findsOneWidget);
+    expect(find.text('Show fewer projects'), findsOneWidget);
+  });
+
+  testWidgets('a service tile opens to list its skills', (tester) async {
+    await _pumpApp(tester);
+    final group = PortfolioData.skills.first;
+    final skills = group.skills.join(' · ');
+    expect(find.text(skills), findsNothing);
+
+    final tile = find.text(group.name);
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+
+    expect(find.text(skills), findsOneWidget);
   });
 
   testWidgets('navigation scrolls to the section and updates the URL', (
     tester,
   ) async {
     await _pumpApp(tester);
-    final title = find.text("Where I've worked");
+    final title = find.text('My Experience');
     expect(_topOf(tester, title), greaterThan(900));
 
-    await tester.tap(
-      find.descendant(
-        of: find.byType(NavItem),
-        matching: find.text('Experience'),
-      ),
-    );
+    await tester.tap(_navLink('Experience'));
     await tester.pumpAndSettle();
 
-    expect(_topOf(tester, title), inInclusiveRange(0, 300));
+    expect(_topOf(tester, title), _belowNavBar);
     expect(
       appRouter.routerDelegate.currentConfiguration.uri.path,
       '/experience',
     );
-  });
-
-  testWidgets('terminal commands print data, navigate and switch theme', (
-    tester,
-  ) async {
-    await _pumpApp(tester);
-    final input = find.byType(TextField);
-
-    await tester.enterText(input, 'whoami');
-    await tester.testTextInput.receiveAction(TextInputAction.go);
-    await tester.pump();
-    expect(find.text('Cairo, Egypt'), findsWidgets);
-
-    await tester.enterText(input, 'theme');
-    await tester.testTextInput.receiveAction(TextInputAction.go);
-    await tester.pumpAndSettle();
-    expect(Theme.of(tester.element(input)).brightness, Brightness.dark);
-
-    await tester.enterText(input, 'cd experience');
-    await tester.testTextInput.receiveAction(TextInputAction.go);
-    await tester.pumpAndSettle();
-    expect(
-      _topOf(tester, find.text("Where I've worked")),
-      inInclusiveRange(0, 300),
-    );
-    expect(
-      appRouter.routerDelegate.currentConfiguration.uri.path,
-      '/experience',
-    );
-  });
-
-  testWidgets('terminal keeps its session when the hero layout changes', (
-    tester,
-  ) async {
-    await _pumpApp(tester);
-    // Output only this command prints, so it can't match a quick chip.
-    const output = 'location  Cairo, Egypt';
-    await tester.enterText(find.byType(TextField), 'contact');
-    await tester.testTextInput.receiveAction(TextInputAction.go);
-    await tester.pumpAndSettle();
-    expect(find.text(output), findsOneWidget);
-
-    // Narrower than the hero's split breakpoint: the terminal moves under
-    // the intro.
-    tester.view.physicalSize = const Size(800, 1000);
-    await tester.pumpAndSettle();
-
-    expect(find.text(output), findsOneWidget);
   });
 
   testWidgets('deep link opens the page scrolled to the section', (
     tester,
   ) async {
-    appRouter.go('/about');
+    appRouter.go('/services');
     await _pumpApp(tester);
 
-    expect(_topOf(tester, find.text('About me')), inInclusiveRange(0, 300));
+    expect(_topOf(tester, find.text('What I work with')), _belowNavBar);
   });
 
   testWidgets('unknown paths fall back to home', (tester) async {
@@ -151,35 +143,29 @@ void main() {
     expect(appRouter.routerDelegate.currentConfiguration.uri.path, '/');
   });
 
-  testWidgets('phone layout uses the drawer and scrolls to the end', (
-    tester,
-  ) async {
-    await _pumpApp(tester, size: const Size(390, 844));
+  for (final size in const [Size(375, 812), Size(768, 1024)]) {
+    testWidgets('${size.width.toInt()}px: menu navigates and the page ends at '
+        'the footer', (tester) async {
+      await _pumpApp(tester, size: size);
 
-    expect(find.byTooltip('Open navigation'), findsOneWidget);
-    await tester.tap(find.byTooltip('Open navigation'));
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.descendant(of: find.byType(NavItem), matching: find.text('Contact')),
-    );
-    await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, 'About'));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(_topOf(tester, find.text('About Me')), _belowNavBar);
 
-    expect(find.byType(Drawer), findsNothing);
-    expect(
-      _topOf(tester, find.text("Let's work together")),
-      inInclusiveRange(0, 300),
-    );
-
-    // Nothing blocks the end of the page.
-    await tester.drag(
-      find.byType(SingleChildScrollView).first,
-      const Offset(0, -3000),
-    );
-    await tester.pumpAndSettle();
-    expect(
-      tester.getBottomLeft(find.text('Built with Flutter')).dy,
-      lessThanOrEqualTo(844),
-    );
-    expect(tester.takeException(), isNull);
-  });
+      // Nothing blocks the end of the page.
+      await tester.drag(
+        find.byType(SingleChildScrollView).first,
+        const Offset(0, -6000),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.getBottomLeft(find.text('Built with Flutter')).dy,
+        lessThanOrEqualTo(size.height),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

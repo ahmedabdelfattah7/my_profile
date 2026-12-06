@@ -9,7 +9,6 @@ enum WindowSize {
 
   static const double mediumMin = 720;
 
-  /// From here the side navigation is shown permanently.
   static const double expandedMin = 1100;
 
   static WindowSize of(BuildContext context) {

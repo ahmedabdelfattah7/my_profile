@@ -1,44 +1,56 @@
+import 'package:ahmed_abdelfattah/core/constants/app_assets.dart';
 import 'package:ahmed_abdelfattah/core/constants/app_strings.dart';
+import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
+import 'package:ahmed_abdelfattah/data/portfolio_data.dart';
 import 'package:ahmed_abdelfattah/models/portfolio_section.dart';
-import 'package:ahmed_abdelfattah/views/about/widgets/profile_section.dart';
-import 'package:ahmed_abdelfattah/views/about/widgets/skills_section.dart';
 import 'package:ahmed_abdelfattah/views/shared/reveal.dart';
 import 'package:ahmed_abdelfattah/views/shared/section_container.dart';
+import 'package:ahmed_abdelfattah/views/shared/sticker_card.dart';
 import 'package:flutter/material.dart';
 
 class AboutSection extends StatelessWidget {
-  const AboutSection({super.key});
+  const AboutSection({required this.onNavigate, super.key});
+
+  final ValueChanged<PortfolioSection> onNavigate;
 
   static const double _twoColumnMinWidth = 880;
 
   @override
   Widget build(BuildContext context) {
+    final text = _AboutText(
+      onContact: () => onNavigate(PortfolioSection.contact),
+    );
     return SectionContainer(
-      section: PortfolioSection.about,
-      title: 'About me',
+      title: 'About Me',
+      highlight: AppColors.lime,
       child: LayoutBuilder(
         builder: (context, constraints) {
           if (constraints.maxWidth >= _twoColumnMinWidth) {
-            return const Row(
+            return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(width: 320, child: Reveal(child: ProfileSection())),
-                SizedBox(width: 64),
+                const SizedBox(width: 420, child: Reveal(child: _PhotoStack())),
+                const SizedBox(width: 64),
                 Expanded(
                   child: Reveal(
-                    delay: Duration(milliseconds: 60),
-                    child: _SummaryAndSkills(),
+                    delay: const Duration(milliseconds: 100),
+                    child: text,
                   ),
                 ),
               ],
             );
           }
-          return const Column(
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Reveal(child: ProfileSection()),
-              SizedBox(height: 48),
-              Reveal(child: _SummaryAndSkills()),
+              const Center(
+                child: SizedBox(
+                  width: 360,
+                  child: Reveal(child: _PhotoStack()),
+                ),
+              ),
+              const SizedBox(height: 48),
+              Reveal(child: text),
             ],
           );
         },
@@ -47,8 +59,112 @@ class AboutSection extends StatelessWidget {
   }
 }
 
-class _SummaryAndSkills extends StatelessWidget {
-  const _SummaryAndSkills();
+/// The photo on top of two fanned, tilted frames.
+class _PhotoStack extends StatelessWidget {
+  const _PhotoStack();
+
+  @override
+  Widget build(BuildContext context) {
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    return Padding(
+      padding: const EdgeInsets.all(28),
+      child: AspectRatio(
+        aspectRatio: 4 / 5,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _frame(AppColors.sky, -8),
+            _frame(AppColors.butter, 7),
+            Transform.rotate(
+              angle: degrees(-2),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.pink,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(width: 1.5),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(
+                      AppAssets.aboutPhoto,
+                      fit: BoxFit.cover,
+                      cacheWidth: (420 * pixelRatio).round(),
+                      semanticLabel: 'Photo of ${AppStrings.name}',
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static Widget _frame(Color color, double tilt) => Transform.rotate(
+    angle: degrees(tilt),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(width: 1.5),
+      ),
+    ),
+  );
+}
+
+class _AboutText extends StatelessWidget {
+  const _AboutText({required this.onContact});
+
+  final VoidCallback onContact;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final body = theme.textTheme.bodyLarge?.copyWith(fontSize: 18);
+    const volunteering = PortfolioData.volunteering;
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 620),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(AppStrings.summary, style: body),
+          const SizedBox(height: 28),
+          const _Fact(
+            label: 'Education',
+            title: PortfolioData.educationDegree,
+            detail: PortfolioData.educationSchool,
+          ),
+          const SizedBox(height: 20),
+          _Fact(
+            label: 'Volunteering',
+            title:
+                '${volunteering.role} at ${volunteering.company}'
+                ' · ${volunteering.period}',
+            detail: volunteering.highlights.first,
+          ),
+          const SizedBox(height: 20),
+          _Fact(
+            label: 'How I work',
+            title: PortfolioData.softSkills.join(' · '),
+          ),
+          const SizedBox(height: 32),
+          OutlinedButton(onPressed: onContact, child: const Text('Contact Me')),
+        ],
+      ),
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  const _Fact({required this.label, required this.title, this.detail});
+
+  final String label;
+  final String title;
+  final String? detail;
 
   @override
   Widget build(BuildContext context) {
@@ -56,17 +172,13 @@ class _SummaryAndSkills extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: Text(
-            AppStrings.summary,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
-        ),
-        const SizedBox(height: 48),
-        const SkillsSection(),
+        Text(label, style: theme.textTheme.labelSmall),
+        const SizedBox(height: 4),
+        Text(title, style: theme.textTheme.titleLarge),
+        if (detail case final detail?) ...[
+          const SizedBox(height: 4),
+          Text(detail, style: theme.textTheme.bodyMedium),
+        ],
       ],
     );
   }

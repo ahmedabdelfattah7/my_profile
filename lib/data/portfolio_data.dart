@@ -1,3 +1,4 @@
+import 'package:ahmed_abdelfattah/core/constants/app_assets.dart';
 import 'package:ahmed_abdelfattah/models/experience_model.dart';
 import 'package:ahmed_abdelfattah/models/project_model.dart';
 import 'package:ahmed_abdelfattah/models/skill_model.dart';
@@ -56,103 +57,73 @@ abstract final class PortfolioData {
     ),
   ];
 
-  static const List<ProjectGroup> projectGroups = [
-    ProjectGroup(
-      name: 'Tuba',
-      summary:
-          'Healthcare, insurance and payments apps for individuals and companies in Saudi Arabia.',
-      projects: [
-        ProjectModel(
-          name: 'My Tuba',
-          description:
-              'Real-time healthcare and insurance management platform for individual users.',
-          technologies: ['Flutter', 'Clean Architecture', 'GetX'],
-          appStoreUrl: 'https://apps.apple.com/eg/app/my-tuba/id6748878350',
-          playStoreUrl:
-              'https://play.google.com/store/apps/details?id=com.tuba.health',
-        ),
-        ProjectModel(
-          name: 'Tuba Business',
-          description:
-              'B2B platform enabling enterprises to manage employee healthcare benefits.',
-          technologies: ['Flutter', 'Clean Architecture', 'GetX', 'RBAC'],
-          appStoreUrl:
-              'https://apps.apple.com/eg/app/tuba-business-%D8%B7%D9%88%D8%A8%D9%8A-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA/id6755146712',
-          playStoreUrl:
-              'https://play.google.com/store/apps/details?id=com.tuba.health.company',
-        ),
-        ProjectModel(
-          name: 'TubaPay',
-          description:
-              'A healthcare payments app in Riyadh that enables users to discover healthcare providers, compare service discounts, securely pay through SMS payment links, and track orders, refunds, and savings.',
-          technologies: ['Flutter', 'Payments'],
-          appStoreUrl: 'https://apps.apple.com/eg/app/tubapay/id6829787364',
-          playStoreUrl:
-              'https://play.google.com/store/apps/details?id=com.tuba.pay.company',
-        ),
-      ],
+  /// Every app, featured ones first.
+  static const List<ProjectModel> projects = [
+    ProjectModel(
+      name: 'My Tuba',
+      description:
+          'Real-time healthcare and insurance management platform for individual users.',
+      cover: AppAssets.myTubaCover,
+      isFeatured: true,
+      appStoreUrl: 'https://apps.apple.com/eg/app/my-tuba/id6748878350',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.tuba.health',
     ),
-    ProjectGroup(
+    ProjectModel(
       name: 'Kitch',
-      summary:
-          'Recipe discovery and meal planning, plus the admin dashboard that runs it.',
-      figure: '30,000+',
-      figureLabel: 'Active users',
-      projects: [
-        ProjectModel(
-          name: 'Kitch',
-          description:
-              'Recipe discovery, meal planning, and personalized recommendation app — 30,000+ active users. Led full architecture migration.',
-          technologies: [
-            'Flutter',
-            'GetX',
-            'Firebase',
-            'Clean Architecture',
-            'Dio',
-            'Drift',
-          ],
-          appStoreUrl:
-              'https://apps.apple.com/eg/app/kitch-%D9%83%D9%8A%D8%AA%D8%B4/id6743743762',
-          playStoreUrl:
-              'https://play.google.com/store/apps/details?id=com.app.kitch',
-        ),
-        ProjectModel(
-          name: 'Kitch Cooks',
-          kind: 'Web app',
-          isInDevelopment: true,
-          description:
-              'Enterprise Flutter Web admin dashboard built with BLoC & Clean Architecture, featuring real-time analytics, English/Arabic RTL support, and Vercel cloud deployment.',
-          technologies: ['Flutter Web', 'BLoC', 'Clean Architecture', 'Vercel'],
-          webUrl: 'https://kitch-admin-dashboard.vercel.app',
-        ),
-      ],
+      description:
+          'Recipe discovery, meal planning, and personalized recommendation app. Led the full architecture migration.',
+      cover: AppAssets.kitchCover,
+      metric: '30,000+ active users',
+      isFeatured: true,
+      appStoreUrl:
+          'https://apps.apple.com/eg/app/kitch-%D9%83%D9%8A%D8%AA%D8%B4/id6743743762',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.app.kitch',
     ),
-    ProjectGroup(
-      name: 'Attendance & HR',
-      summary:
-          'Staff attendance and HR tools built on biometric authentication.',
-      projects: [
-        ProjectModel(
-          name: 'Follow Metric',
-          description:
-              'Multi-biometric staff attendance tracking with business intelligence dashboard.',
-          technologies: ['Flutter', 'Biometrics', 'Analytics'],
-          playStoreUrl:
-              'https://play.google.com/store/apps/details?id=com.NEN.FolowMetric',
-        ),
-        ProjectModel(
-          name: 'Better Hive',
-          description:
-              'Attendance and HR management system with biometric authentication.',
-          technologies: ['Flutter', 'Biometrics', 'HR'],
-        ),
-      ],
+    ProjectModel(
+      name: 'Follow Metric',
+      description:
+          'Multi-biometric staff attendance tracking with business intelligence dashboard.',
+      cover: AppAssets.followMetricCover,
+      isFeatured: true,
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.NEN.FolowMetric',
     ),
-  ];
-
-  /// Every project, in the order of [projectGroups].
-  static List<ProjectModel> get projects => [
-    for (final group in projectGroups) ...group.projects,
+    ProjectModel(
+      name: 'Tuba Business',
+      description:
+          'B2B platform enabling enterprises to manage employee healthcare benefits.',
+      cover: AppAssets.tubaBusinessCover,
+      appStoreUrl:
+          'https://apps.apple.com/eg/app/tuba-business-%D8%B7%D9%88%D8%A8%D9%8A-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA/id6755146712',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.tuba.health.company',
+    ),
+    ProjectModel(
+      name: 'TubaPay',
+      description:
+          'Healthcare payments app in Riyadh: discover providers, compare discounts, pay through SMS payment links, and track orders, refunds and savings.',
+      cover: AppAssets.tubaPayCover,
+      appStoreUrl: 'https://apps.apple.com/eg/app/tubapay/id6829787364',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.tuba.pay.company',
+    ),
+    ProjectModel(
+      name: 'Kitch Cooks',
+      kind: 'Web app',
+      isInDevelopment: true,
+      description:
+          'Flutter Web admin dashboard built with BLoC and Clean Architecture, with real-time analytics and English/Arabic RTL support.',
+      cover: AppAssets.kitchCooksCover,
+      webUrl: 'https://kitch-admin-dashboard.vercel.app',
+    ),
+    ProjectModel(
+      name: 'Better Hive',
+      description:
+          'Attendance and HR management system with biometric authentication.',
+      cover: AppAssets.betterHiveCover,
+    ),
   ];
 
   static const List<SkillGroup> skills = [
@@ -248,7 +219,4 @@ abstract final class PortfolioData {
       'Selected as a technical judge for a premier international engineering competition; evaluated software architecture, code quality, and business viability across 20+ student projects.',
     ],
   );
-
-  /// Apps with at least one store listing, derived so it never goes stale.
-  static int get appsOnStores => projects.where((p) => p.isOnStores).length;
 }
