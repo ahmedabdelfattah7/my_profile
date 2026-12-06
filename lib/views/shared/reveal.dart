@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:ahmed_abdelfattah/core/theme/app_motion.dart';
 import 'package:flutter/material.dart';
@@ -119,4 +120,37 @@ class _RevealScope extends InheritedWidget {
   @override
   bool updateShouldNotify(_RevealScope oldWidget) =>
       progress != oldWidget.progress;
+}
+
+/// Swings and scales [child] into place while the nearest [Reveal] runs,
+/// like a sticker being pressed down. Outside a [Reveal] it does nothing.
+class SettleIn extends StatelessWidget {
+  const SettleIn({required this.child, this.turn = 0, super.key});
+
+  final Widget child;
+
+  /// Extra rotation in degrees at the start, settling to none.
+  final double turn;
+
+  static const double _startScale = 0.94;
+
+  @override
+  Widget build(BuildContext context) {
+    final progress = Reveal.animationOf(context);
+    return AnimatedBuilder(
+      animation: progress,
+      child: child,
+      builder: (context, child) {
+        final t = progress.value;
+        if (t == 1) return child!;
+        return Transform.rotate(
+          angle: turn * (1 - t) * math.pi / 180,
+          child: Transform.scale(
+            scale: _startScale + (1 - _startScale) * t,
+            child: child,
+          ),
+        );
+      },
+    );
+  }
 }

@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
 import 'package:ahmed_abdelfattah/core/theme/app_motion.dart';
 import 'package:ahmed_abdelfattah/views/shared/hoverable.dart';
+import 'package:ahmed_abdelfattah/views/shared/reveal.dart';
 import 'package:flutter/material.dart';
 
 /// A pastel card with a black outline, optionally tilted like a sticker.
-/// On hover it straightens and casts a hard shadow.
+/// On hover it straightens and casts a hard shadow. Inside a [Reveal] it
+/// swings into place as it appears.
 class StickerCard extends StatelessWidget {
   const StickerCard({
     required this.child,
@@ -41,7 +43,7 @@ class StickerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final card = Padding(padding: padding, child: child);
 
-    return Hoverable(
+    final sticker = Hoverable(
       child: card,
       builder: (context, mouseOver, child) {
         final hovered = mouseOver || raised;
@@ -80,6 +82,8 @@ class StickerCard extends StatelessWidget {
         );
       },
     );
+    // Tilted cards start tilted the other way and swing to rest.
+    return SettleIn(turn: -2 * tilt, child: sticker);
   }
 }
 

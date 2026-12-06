@@ -56,17 +56,26 @@ class ExperienceSection extends StatelessWidget {
               PositionedDirectional(
                 start: margin - 70,
                 top: 120,
-                child: const Sparkle(color: AppColors.sky, size: 40),
+                child: const Reveal(
+                  delay: Duration(milliseconds: 200),
+                  child: Sparkle(color: AppColors.sky, size: 40),
+                ),
               ),
               PositionedDirectional(
                 end: margin - 76,
                 top: 360,
-                child: const Sparkle(color: AppColors.pink, size: 48),
+                child: const Reveal(
+                  delay: Duration(milliseconds: 200),
+                  child: Sparkle(color: AppColors.pink, size: 48),
+                ),
               ),
               PositionedDirectional(
                 start: margin - 60,
                 top: 720,
-                child: const Sparkle(color: AppColors.butter, size: 34),
+                child: const Reveal(
+                  delay: Duration(milliseconds: 200),
+                  child: Sparkle(color: AppColors.butter, size: 34),
+                ),
               ),
             ],
           );

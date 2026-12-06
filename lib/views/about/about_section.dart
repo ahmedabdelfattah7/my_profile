@@ -29,7 +29,10 @@ class AboutSection extends StatelessWidget {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(width: 420, child: Reveal(child: _PhotoStack())),
+                const SizedBox(
+                  width: 420,
+                  child: Reveal(duration: _fanDuration, child: _PhotoStack()),
+                ),
                 const SizedBox(width: 64),
                 Expanded(
                   child: Reveal(
@@ -46,7 +49,7 @@ class AboutSection extends StatelessWidget {
               const Center(
                 child: SizedBox(
                   width: 360,
-                  child: Reveal(child: _PhotoStack()),
+                  child: Reveal(duration: _fanDuration, child: _PhotoStack()),
                 ),
               ),
               const SizedBox(height: 48),
@@ -60,42 +63,56 @@ class AboutSection extends StatelessWidget {
 }
 
 /// The photo on top of two fanned, tilted frames.
+/// Long enough for the frames to visibly fan out.
+const Duration _fanDuration = Duration(milliseconds: 900);
+
+/// The photo on three coloured frames that fan out from behind it as the
+/// stack appears.
 class _PhotoStack extends StatelessWidget {
   const _PhotoStack();
 
+  static const Curve _fan = Interval(0.15, 1, curve: Curves.easeOutBack);
+
   @override
   Widget build(BuildContext context) {
+    final progress = Reveal.animationOf(context);
+    final photo = DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.pink,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(width: 1.5),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            AppAssets.aboutPhoto,
+            fit: BoxFit.cover,
+            semanticLabel: 'Photo of ${AppStrings.name}',
+          ),
+        ),
+      ),
+    );
+
     return Padding(
       padding: const EdgeInsets.all(28),
       child: AspectRatio(
         aspectRatio: 4 / 5,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            _frame(AppColors.sky, -8),
-            _frame(AppColors.butter, 7),
-            Transform.rotate(
-              angle: degrees(-2),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.pink,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(width: 1.5),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      AppAssets.aboutPhoto,
-                      fit: BoxFit.cover,
-                      semanticLabel: 'Photo of ${AppStrings.name}',
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+        child: AnimatedBuilder(
+          animation: progress,
+          child: photo,
+          builder: (context, photo) {
+            final fan = _fan.transform(progress.value);
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                _frame(AppColors.sky, -8 * fan),
+                _frame(AppColors.butter, 7 * fan),
+                Transform.rotate(angle: degrees(-2 * fan), child: photo),
+              ],
+            );
+          },
         ),
       ),
     );

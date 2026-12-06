@@ -35,6 +35,7 @@ class HeroSection extends StatelessWidget {
     );
     const photo = Reveal(
       delay: Duration(milliseconds: 150),
+      duration: Duration(milliseconds: 800),
       child: _HeroPhoto(),
     );
 
@@ -227,7 +228,8 @@ class _HighlightSweepState extends State<_HighlightSweep>
   }
 }
 
-/// The photo in a lime frame, tilted, with sparkles. Straightens on hover.
+/// The photo in a lime frame, tilted, with sparkles. Swings into place as
+/// it appears and straightens on hover.
 class _HeroPhoto extends StatelessWidget {
   const _HeroPhoto();
 
@@ -266,13 +268,16 @@ class _HeroPhoto extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Hoverable(
-                child: frame,
-                builder: (context, hovered, child) => AnimatedRotation(
-                  turns: hovered ? 0 : _tilt / 360,
-                  duration: AppMotion.enter,
-                  curve: AppMotion.ease,
-                  child: child,
+              SettleIn(
+                turn: -2 * _tilt,
+                child: Hoverable(
+                  child: frame,
+                  builder: (context, hovered, child) => AnimatedRotation(
+                    turns: hovered ? 0 : _tilt / 360,
+                    duration: AppMotion.enter,
+                    curve: AppMotion.ease,
+                    child: child,
+                  ),
                 ),
               ),
               const PositionedDirectional(

@@ -47,7 +47,12 @@ class SectionContainer extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsetsDirectional.only(start: 32, top: 8),
-                  child: DoodleArrow(curl: curl),
+                  // Its own, slower entrance, so it draws after the title.
+                  child: Reveal(
+                    delay: const Duration(milliseconds: 200),
+                    duration: const Duration(milliseconds: 800),
+                    child: DoodleArrow(curl: curl),
+                  ),
                 ),
               ],
             ),

@@ -1,6 +1,7 @@
 import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
 import 'package:ahmed_abdelfattah/models/project_model.dart';
 import 'package:ahmed_abdelfattah/utils/url_launcher_helper.dart';
+import 'package:ahmed_abdelfattah/views/shared/reveal.dart';
 import 'package:ahmed_abdelfattah/views/shared/sticker_card.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -70,7 +71,8 @@ class ProjectCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (project.metric case final metric?) _Badge(label: metric),
+                if (project.metric case final metric?)
+                  _Badge(label: metric, countUp: true),
                 if (project.isInDevelopment)
                   const _Badge(label: 'In development'),
               ],
@@ -93,12 +95,16 @@ class ProjectCard extends StatelessWidget {
 }
 
 class _Badge extends StatelessWidget {
-  const _Badge({required this.label});
+  const _Badge({required this.label, this.countUp = false});
 
   final String label;
 
+  /// Counts the leading number up from zero as the badge appears.
+  final bool countUp;
+
   @override
   Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelSmall;
     return DecoratedBox(
       decoration: const ShapeDecoration(
         color: AppColors.paper,
@@ -106,8 +112,62 @@ class _Badge extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        child: Text(label, style: Theme.of(context).textTheme.labelSmall),
+        child: countUp
+            ? Reveal(
+                delay: const Duration(milliseconds: 250),
+                duration: const Duration(milliseconds: 1400),
+                child: _CountUp(label, style: style),
+              )
+            : Text(label, style: style),
       ),
+    );
+  }
+}
+
+/// Text such as "30,000+ active users" whose number counts up while the
+/// nearest [Reveal] runs. Keeps the final width throughout, so the badge
+/// never resizes.
+class _CountUp extends StatelessWidget {
+  const _CountUp(this.text, {this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  static final RegExp _number = RegExp(r'^(\d[\d,]*)(.*)$');
+
+  /// Groups thousands with commas: 30000 becomes "30,000".
+  static String _grouped(int value) => value.toString().replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => ',',
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final match = _number.firstMatch(text);
+    if (match == null) return Text(text, style: style);
+    final target = int.parse(match[1]!.replaceAll(',', ''));
+    final rest = match[2]!;
+    final progress = Reveal.animationOf(context);
+
+    return AnimatedBuilder(
+      animation: progress,
+      builder: (context, _) {
+        final finalText = Text(text, style: style);
+        if (progress.value == 1) return finalText;
+        final count = _grouped((target * progress.value).round());
+        return Semantics(
+          label: text,
+          excludeSemantics: true,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              // Holds the final width; the counting text sits on top.
+              Opacity(opacity: 0, child: finalText),
+              Text('$count$rest', style: style, maxLines: 1),
+            ],
+          ),
+        );
+      },
     );
   }
 }
