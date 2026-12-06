@@ -4,6 +4,9 @@ abstract final class AppAssets {
   static const String heroPhoto = 'assets/images/me/hero.png';
   static const String aboutPhoto = 'assets/images/me/about.png';
 
+  /// The CV, served from `web/` next to the app rather than bundled.
+  static const String cvFile = 'cv.pdf';
+
   static const String _projects = 'assets/images/projects';
   static const String myTubaCover = '$_projects/my_tuba.png';
   static const String tubaBusinessCover = '$_projects/tuba_business.png';

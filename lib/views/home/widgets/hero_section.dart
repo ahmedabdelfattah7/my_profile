@@ -4,6 +4,7 @@ import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
 import 'package:ahmed_abdelfattah/core/theme/app_motion.dart';
 import 'package:ahmed_abdelfattah/models/portfolio_section.dart';
 import 'package:ahmed_abdelfattah/utils/responsive_helper.dart';
+import 'package:ahmed_abdelfattah/utils/url_launcher_helper.dart';
 import 'package:ahmed_abdelfattah/views/shared/doodles.dart';
 import 'package:ahmed_abdelfattah/views/shared/hoverable.dart';
 import 'package:ahmed_abdelfattah/views/shared/reveal.dart';
@@ -30,7 +31,6 @@ class HeroSection extends StatelessWidget {
     final intro = Reveal(
       child: _Intro(
         onSeeWork: () => onNavigate(PortfolioSection.projects),
-        onContact: () => onNavigate(PortfolioSection.contact),
       ),
     );
     const photo = Reveal(
@@ -70,10 +70,9 @@ class HeroSection extends StatelessWidget {
 }
 
 class _Intro extends StatelessWidget {
-  const _Intro({required this.onSeeWork, required this.onContact});
+  const _Intro({required this.onSeeWork});
 
   final VoidCallback onSeeWork;
-  final VoidCallback onContact;
 
   @override
   Widget build(BuildContext context) {
@@ -126,9 +125,10 @@ class _Intro extends StatelessWidget {
               onPressed: onSeeWork,
               child: const Text('See my Projects'),
             ),
-            OutlinedButton(
-              onPressed: onContact,
-              child: const Text('Get in touch'),
+            OutlinedButton.icon(
+              onPressed: () => UrlLauncherHelper.openSiteFile(AppAssets.cvFile),
+              icon: const Icon(Icons.description_outlined),
+              label: const Text('See my CV'),
             ),
           ],
         ),

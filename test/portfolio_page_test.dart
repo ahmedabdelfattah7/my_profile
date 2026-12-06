@@ -41,6 +41,7 @@ void main() {
 
     expect(find.text('Ahmed Abdelfattah'), findsWidgets);
     expect(find.text('Available for hire'), findsOneWidget);
+    expect(find.text('See my CV'), findsOneWidget);
     expect(find.textContaining('Mid-level'), findsNothing);
     expect(find.textContaining('Mid-Level'), findsNothing);
     for (final title in [
