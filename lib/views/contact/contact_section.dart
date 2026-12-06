@@ -130,8 +130,23 @@ class ContactSection extends StatelessWidget {
                         color: AppColors.paper.withValues(alpha: 0.7),
                       ),
                     ),
-                    Text(
-                      'Built with Flutter',
+                    Text.rich(
+                      TextSpan(
+                        text: 'Built with Flutter and ',
+                        children: [
+                          // An icon, not an emoji: it needs no font download
+                          // and reads as "love" to screen readers.
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.middle,
+                            child: Icon(
+                              Icons.favorite,
+                              size: (onInk.bodySmall?.fontSize ?? 14) + 2,
+                              color: AppColors.pink,
+                              semanticLabel: 'love',
+                            ),
+                          ),
+                        ],
+                      ),
                       style: onInk.bodySmall?.copyWith(
                         color: AppColors.paper.withValues(alpha: 0.7),
                       ),

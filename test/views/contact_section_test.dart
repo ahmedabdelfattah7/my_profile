@@ -1,6 +1,7 @@
 import 'package:ahmed_abdelfattah/core/constants/app_strings.dart';
 import 'package:ahmed_abdelfattah/models/portfolio_section.dart';
 import 'package:ahmed_abdelfattah/views/contact/contact_section.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -92,5 +93,18 @@ void main() {
     await tester.tap(find.text('Projects'));
 
     expect(navigated, [PortfolioSection.about, PortfolioSection.projects]);
+  });
+
+  testWidgets('the footer is signed with love', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpContact(tester);
+
+    expect(find.textContaining('Built with Flutter and'), findsOneWidget);
+    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp(r'Built with Flutter and\s+love')),
+      findsOneWidget,
+    );
+    semantics.dispose();
   });
 }

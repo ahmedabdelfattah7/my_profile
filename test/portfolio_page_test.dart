@@ -168,7 +168,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        tester.getBottomLeft(find.text('Built with Flutter')).dy,
+        tester.getBottomLeft(find.textContaining('Built with Flutter')).dy,
         lessThanOrEqualTo(size.height),
       );
       expect(tester.takeException(), isNull);
