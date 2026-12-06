@@ -39,7 +39,7 @@ class ProjectCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: AspectRatio(
-              aspectRatio: 3 / 2,
+              aspectRatio: 16 / 9,
               child: Image.asset(
                 project.cover,
                 fit: BoxFit.cover,
