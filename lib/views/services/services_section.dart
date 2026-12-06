@@ -44,9 +44,12 @@ class ServicesSection extends StatelessWidget {
                     delay: AppMotion.stagger * (i % perRow),
                     child: _ServiceTile(
                       group: group,
-                      // Each row starts one colour later, so neighbours
-                      // never share a colour.
-                      color: _colors[(i ~/ perRow + i) % _colors.length],
+                      // In two columns each row starts one colour later,
+                      // so neighbours never share a colour; one column
+                      // simply cycles through them all.
+                      color:
+                          _colors[(perRow == 1 ? i : i ~/ perRow + i) %
+                              _colors.length],
                     ),
                   ),
                 ),

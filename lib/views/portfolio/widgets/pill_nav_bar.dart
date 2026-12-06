@@ -29,7 +29,8 @@ class PillNavBar extends StatelessWidget {
   /// Height of the bar, so the page can keep content clear of it.
   static const double height = 72;
 
-  /// Bar width the wide row (links, socials and Contact pill) needs.
+  /// Bar width the wide row (links, socials and Contact pill) needs at the
+  /// default text size; it grows with the reader's text size.
   static const double _wideMinWidth = 1010;
 
   /// Below this the Contact pill moves into the menu.
@@ -66,6 +67,9 @@ class PillNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final textScaler = MediaQuery.textScalerOf(context);
+    final wideMinWidth = textScaler.scale(_wideMinWidth);
+    final contactPillMinWidth = textScaler.scale(_contactPillMinWidth);
 
     return SizedBox(
       height: height,
@@ -78,9 +82,9 @@ class PillNavBar extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final wide = constraints.maxWidth >= _wideMinWidth;
+              final wide = constraints.maxWidth >= wideMinWidth;
               final showContactPill =
-                  constraints.maxWidth >= _contactPillMinWidth;
+                  constraints.maxWidth >= contactPillMinWidth;
               return Row(
                 children: [
                   // Takes all the free space, so the name stays on one

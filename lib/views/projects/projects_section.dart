@@ -78,6 +78,7 @@ class _CardGrid extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final perRow = width >= 900 ? 3 : (width >= 600 ? 2 : 1);
+        final cardWidth = (width - _gap * (perRow - 1)) / perRow;
         final rows = <List<int>>[
           for (var start = 0; start < projects.length; start += perRow)
             [
@@ -91,16 +92,14 @@ class _CardGrid extends StatelessWidget {
             for (final (r, row) in rows.indexed) ...[
               if (r > 0) const SizedBox(height: _gap),
               IntrinsicHeight(
+                // A short last row keeps the card width and is centred.
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var slot = 0; slot < perRow; slot++) ...[
+                    for (final (slot, index) in row.indexed) ...[
                       if (slot > 0) const SizedBox(width: _gap),
-                      Expanded(
-                        child: slot < row.length
-                            ? _card(row[slot], slot)
-                            : const SizedBox.shrink(),
-                      ),
+                      SizedBox(width: cardWidth, child: _card(index, slot)),
                     ],
                   ],
                 ),
