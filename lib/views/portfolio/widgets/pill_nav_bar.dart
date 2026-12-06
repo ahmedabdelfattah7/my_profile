@@ -29,7 +29,8 @@ class PillNavBar extends StatelessWidget {
   /// Height of the bar, so the page can keep content clear of it.
   static const double height = 72;
 
-  static const double _wideMinWidth = 920;
+  /// Bar width the wide row (links, socials and Contact pill) needs.
+  static const double _wideMinWidth = 1010;
 
   /// Below this the Contact pill moves into the menu.
   static const double _contactPillMinWidth = 400;
@@ -87,18 +88,19 @@ class PillNavBar extends StatelessWidget {
                   Expanded(
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: Semantics(
-                        button: true,
-                        label: 'Back to top',
-                        child: GestureDetector(
-                          onTap: () => onSelect(PortfolioSection.home),
-                          child: MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: HighlightText(
-                              AppStrings.name,
-                              color: AppColors.lime,
-                              style: theme.textTheme.titleMedium,
-                            ),
+                      // A button, so it takes keyboard focus and Enter.
+                      child: TextButton(
+                        onPressed: () => onSelect(PortfolioSection.home),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.all(4),
+                        ),
+                        child: Semantics(
+                          label: 'Back to top',
+                          excludeSemantics: true,
+                          child: HighlightText(
+                            AppStrings.name,
+                            color: AppColors.lime,
+                            style: theme.textTheme.titleMedium,
                           ),
                         ),
                       ),

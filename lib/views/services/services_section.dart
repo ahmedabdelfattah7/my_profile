@@ -70,26 +70,44 @@ class _ServiceTile extends StatefulWidget {
 
 class _ServiceTileState extends State<_ServiceTile> {
   bool _hovered = false;
+  bool _focused = false;
   bool _pinned = false;
 
   bool get _open => _hovered || _pinned;
 
+  /// Click, tap, Enter or Space. Always flips what is shown: an open tile
+  /// closes even while the mouse is over it, a closed one opens and stays.
+  void _toggle() => setState(() {
+    _pinned = !_open;
+    _hovered = false;
+  });
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
+    return FocusableActionDetector(
+      mouseCursor: SystemMouseCursors.click,
+      onShowHoverHighlight: (value) => setState(() => _hovered = value),
+      onShowFocusHighlight: (value) => setState(() => _focused = value),
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            _toggle();
+            return null;
+          },
+        ),
+      },
       child: Semantics(
         button: true,
         expanded: _open,
         child: GestureDetector(
-          onTap: () => setState(() => _pinned = !_pinned),
+          onTap: _toggle,
           behavior: HitTestBehavior.opaque,
           child: StickerCard(
             color: widget.color,
             showCorner: true,
             cornerFilled: _open,
+            raised: _focused,
             padding: const EdgeInsets.fromLTRB(28, 32, 28, 32),
             child: SizedBox(
               width: double.infinity,

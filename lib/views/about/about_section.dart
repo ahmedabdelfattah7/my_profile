@@ -65,7 +65,6 @@ class _PhotoStack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     return Padding(
       padding: const EdgeInsets.all(28),
       child: AspectRatio(
@@ -90,7 +89,6 @@ class _PhotoStack extends StatelessWidget {
                     child: Image.asset(
                       AppAssets.aboutPhoto,
                       fit: BoxFit.cover,
-                      cacheWidth: (420 * pixelRatio).round(),
                       semanticLabel: 'Photo of ${AppStrings.name}',
                     ),
                   ),

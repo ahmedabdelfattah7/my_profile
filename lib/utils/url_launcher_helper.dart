@@ -1,3 +1,4 @@
+import 'package:ahmed_abdelfattah/core/constants/app_strings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,10 +16,12 @@ abstract final class UrlLauncherHelper {
 
   /// Opens a file deployed next to the app, such as `cv.pdf`, in a new tab.
   ///
-  /// [fileName] stays relative, so the browser resolves it against the
-  /// page's base href and it works under any deployment path.
-  static Future<void> openSiteFile(String fileName) =>
-      _open(Uri(path: fileName), windowName: '_blank');
+  /// On the web [fileName] stays relative, so the browser resolves it
+  /// against the page's base href under any deployment path. Elsewhere it
+  /// points at the deployed site.
+  static Future<void> openSiteFile(String fileName) => kIsWeb
+      ? _open(Uri(path: fileName), windowName: '_blank')
+      : _launch(Uri.parse(AppStrings.siteUrl).resolve(fileName));
 
   static Future<void> _launch(Uri? uri) async {
     if (uri == null || !_allowedSchemes.contains(uri.scheme)) {

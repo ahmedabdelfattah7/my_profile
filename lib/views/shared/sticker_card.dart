@@ -15,6 +15,7 @@ class StickerCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(20),
     this.showCorner = false,
     this.cornerFilled = false,
+    this.raised = false,
     super.key,
   });
 
@@ -31,6 +32,9 @@ class StickerCard extends StatelessWidget {
   /// Fills the corner circle, for example while a tile is open.
   final bool cornerFilled;
 
+  /// Casts the hover shadow without a mouse, for example while focused.
+  final bool raised;
+
   static const double radius = 16;
 
   @override
@@ -39,7 +43,8 @@ class StickerCard extends StatelessWidget {
 
     return Hoverable(
       child: card,
-      builder: (context, hovered, child) {
+      builder: (context, mouseOver, child) {
+        final hovered = mouseOver || raised;
         final decorated = AnimatedContainer(
           duration: AppMotion.fast,
           curve: AppMotion.ease,

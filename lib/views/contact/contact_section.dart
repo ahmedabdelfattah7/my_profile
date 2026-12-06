@@ -161,12 +161,18 @@ class _CopyPill extends StatelessWidget {
 
   Future<void> _copy(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    await Clipboard.setData(ClipboardData(text: value));
+    var message = '$label copied';
+    try {
+      await Clipboard.setData(ClipboardData(text: value));
+    } on PlatformException {
+      // The browser can refuse clipboard access.
+      message = 'Could not copy the ${label.toLowerCase()}';
+    }
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('$label copied'),
+          content: Text(message),
           duration: const Duration(seconds: 2),
         ),
       );

@@ -26,7 +26,8 @@ class ProjectCard extends StatelessWidget {
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     final meta = [
       ?project.kind,
-      project.platforms,
+      // "Web app · Web" says the same thing twice.
+      if (project.kind == null || project.platforms != 'Web') project.platforms,
     ].where((part) => part.isNotEmpty).join(' · ');
 
     return StickerCard(

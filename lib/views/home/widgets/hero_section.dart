@@ -236,7 +236,6 @@ class _HeroPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     final frame = DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.lime,
@@ -252,7 +251,6 @@ class _HeroPhoto extends StatelessWidget {
             child: Image.asset(
               AppAssets.heroPhoto,
               fit: BoxFit.cover,
-              cacheWidth: (_maxWidth * pixelRatio).round(),
               semanticLabel: 'Photo of ${AppStrings.name}',
             ),
           ),

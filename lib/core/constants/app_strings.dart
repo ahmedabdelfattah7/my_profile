@@ -3,6 +3,11 @@ abstract final class AppStrings {
   static const String name = 'Ahmed Abdelfattah';
   static const String firstName = 'Ahmed';
   static const String title = 'Mobile Software Engineer · Flutter Developer';
+
+  /// Where the site is deployed, for links that must work outside it.
+  static const String siteUrl =
+      'https://ahmedabdelfattah7.github.io/my_profile/';
+
   static const String email = 'ahmadabdelfattahahmad97@gmail.com';
   static const String phone = '+20 155 076 9320';
   static const String location = 'Cairo, Egypt';
