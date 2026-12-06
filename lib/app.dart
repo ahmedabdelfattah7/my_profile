@@ -1,5 +1,4 @@
 import 'package:ahmed_abdelfattah/controllers/loading_controller.dart';
-import 'package:ahmed_abdelfattah/controllers/theme_controller.dart';
 import 'package:ahmed_abdelfattah/core/constants/app_strings.dart';
 import 'package:ahmed_abdelfattah/core/router/app_router.dart';
 import 'package:ahmed_abdelfattah/core/theme/app_motion.dart';
@@ -8,19 +7,15 @@ import 'package:ahmed_abdelfattah/views/loading/loading_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class PortfolioApp extends ConsumerWidget {
+class PortfolioApp extends StatelessWidget {
   const PortfolioApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeControllerProvider);
-
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       title: '${AppStrings.name} · Flutter Developer',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: themeMode,
       routerConfig: appRouter,
       builder: (context, child) => _ReadyGate(child: child),
     );

@@ -1,33 +1,35 @@
-import 'package:ahmed_abdelfattah/models/portfolio_section.dart';
+import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
 import 'package:ahmed_abdelfattah/utils/responsive_helper.dart';
+import 'package:ahmed_abdelfattah/views/shared/doodles.dart';
+import 'package:ahmed_abdelfattah/views/shared/highlight_text.dart';
 import 'package:ahmed_abdelfattah/views/shared/reveal.dart';
 import 'package:flutter/material.dart';
 
-/// Vertical rhythm and the numbered header shared by every content section.
+/// Vertical rhythm and the highlighted title, with its doodled arrow,
+/// shared by every content section.
 class SectionContainer extends StatelessWidget {
   const SectionContainer({
-    required this.section,
     required this.title,
     required this.child,
-    this.subtitle,
+    this.highlight = AppColors.butter,
+    this.curl = ArrowCurl.right,
     super.key,
   });
 
-  final PortfolioSection section;
   final String title;
-  final String? subtitle;
+  final Color highlight;
+  final ArrowCurl curl;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final spacing = context.sectionSpacing / 2;
     final titleStyle = theme.textTheme.displaySmall?.copyWith(
-      fontSize: context.responsive<double>(compact: 38, expanded: 48),
+      fontSize: context.responsive<double>(compact: 28, expanded: 32),
     );
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: spacing),
+      padding: EdgeInsets.symmetric(vertical: context.sectionSpacing / 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -35,50 +37,28 @@ class SectionContainer extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SectionIndex(section: section),
-                const SizedBox(height: 12),
                 Semantics(
                   header: true,
-                  child: Text(title, style: titleStyle),
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 12),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 640),
-                    child: Text(subtitle!, style: theme.textTheme.bodyLarge),
+                  child: HighlightText(
+                    title,
+                    color: highlight,
+                    style: titleStyle,
                   ),
-                ],
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 32, top: 8),
+                  // Its own, slower entrance, so it draws after the title.
+                  child: Reveal(
+                    delay: const Duration(milliseconds: 200),
+                    duration: const Duration(milliseconds: 800),
+                    child: DoodleArrow(curl: curl),
+                  ),
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: context.responsive<double>(compact: 32, expanded: 48),
-          ),
+          const SizedBox(height: 24),
           child,
-        ],
-      ),
-    );
-  }
-}
-
-/// The mono "02 · Projects" marker, the portfolio's signature detail.
-class SectionIndex extends StatelessWidget {
-  const SectionIndex({required this.section, super.key});
-
-  final PortfolioSection section;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final style = theme.textTheme.labelSmall;
-    return Text.rich(
-      TextSpan(
-        children: [
-          TextSpan(
-            text: section.number,
-            style: style?.copyWith(color: theme.colorScheme.secondary),
-          ),
-          TextSpan(text: '  /  ${section.label}', style: style),
         ],
       ),
     );

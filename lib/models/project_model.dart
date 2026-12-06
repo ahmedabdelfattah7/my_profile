@@ -2,8 +2,10 @@ class ProjectModel {
   const ProjectModel({
     required this.name,
     required this.description,
-    required this.technologies,
+    required this.cover,
     this.kind,
+    this.metric,
+    this.isFeatured = false,
     this.isInDevelopment = false,
     this.appStoreUrl,
     this.playStoreUrl,
@@ -15,7 +17,15 @@ class ProjectModel {
   /// Optional qualifier shown next to the name, such as "Web app".
   final String? kind;
   final String description;
-  final List<String> technologies;
+
+  /// Asset path of the cover image.
+  final String cover;
+
+  /// One verified figure worth a badge, such as "30,000+ active users".
+  final String? metric;
+
+  /// Shown in the first row; the rest appear behind "Check more projects".
+  final bool isFeatured;
 
   /// Still being built; its link is a preview, not a release.
   final bool isInDevelopment;
@@ -23,32 +33,10 @@ class ProjectModel {
   final String? playStoreUrl;
   final String? webUrl;
 
-  bool get isOnStores => appStoreUrl != null || playStoreUrl != null;
-  bool get hasLinks => isOnStores || webUrl != null;
-
   /// Where the app runs, from its links: "iOS · Android", "Web" or "".
   String get platforms => [
     if (appStoreUrl != null) 'iOS',
     if (playStoreUrl != null) 'Android',
     if (webUrl != null) 'Web',
   ].join(' · ');
-}
-
-/// Apps built for one product or company, shown together.
-class ProjectGroup {
-  const ProjectGroup({
-    required this.name,
-    required this.summary,
-    required this.projects,
-    this.figure,
-    this.figureLabel,
-  });
-
-  final String name;
-  final String summary;
-  final List<ProjectModel> projects;
-
-  /// One verified number for the group, such as "30,000+", and what it counts.
-  final String? figure;
-  final String? figureLabel;
 }

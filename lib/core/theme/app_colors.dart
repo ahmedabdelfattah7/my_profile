@@ -1,39 +1,28 @@
 import 'package:flutter/material.dart';
 
-/// Raw colour tokens. Widgets read colours through `Theme.of(context)`;
-/// only the theme and the always-dark terminal use these directly.
+/// Colour tokens: black ink and outlines on white paper, with pastel fills.
+/// Widgets read text and control colours through `Theme.of(context)`; the
+/// pastels are used directly as fills for cards and highlights.
 abstract final class AppColors {
-  // Brand accent.
-  static const Color gold = Color(0xFFFFC738);
-  static const Color goldOnDark = Color(0xFFFFD166);
+  static const Color ink = Color(0xFF000000);
+  static const Color paper = Color(0xFFFFFFFF);
 
-  /// Darker gold for accent text on light surfaces (≥4.5:1 contrast).
-  static const Color goldInk = Color(0xFF8A5A00);
+  /// Secondary text on paper and on every pastel (≥ 7:1 on paper).
+  static const Color inkSoft = Color(0xFF3A3A3A);
 
-  // Light: warm neutral ramp.
-  static const Color lightBackground = Color(0xFFF7F4EE);
-  static const Color lightSurface = Color(0xFFFDFBF7);
-  static const Color lightRaised = Color(0xFFEFE9DF);
-  static const Color lightText = Color(0xFF1F1B16);
-  static const Color lightTextSecondary = Color(0xFF5E554A);
-  static const Color lightTextMuted = Color(0xFF7B7266);
-  static const Color lightPositive = Color(0xFF16A34A);
+  /// Muted text such as captions (≥ 4.5:1 on paper).
+  static const Color inkMuted = Color(0xFF666666);
 
-  // Dark: warm neutral ramp.
-  static const Color darkBackground = Color(0xFF161513);
-  static const Color darkSurface = Color(0xFF1C1A18);
-  static const Color darkRaised = Color(0xFF262421);
-  static const Color darkText = Color(0xFFEFE9DE);
-  static const Color darkTextSecondary = Color(0xFFAAA398);
-  static const Color darkTextMuted = Color(0xFF8A847A);
-  static const Color darkPositive = Color(0xFF4CC38A);
+  /// Dots of the background grid.
+  static const Color gridDot = Color(0xFFE2E2E2);
 
-  // Terminal window: dark in both themes.
-  static const Color terminalBackground = Color(0xFF12110F);
-  static const Color terminalBar = Color(0xFF1F1D1A);
-  static const Color terminalText = Color(0xFFB9E4C2);
-  static const Color terminalCommand = Color(0xFFEFE9DE);
-  static const Color terminalRed = Color(0xFFE5484D);
-  static const Color terminalAmber = Color(0xFFF5B83D);
-  static const Color terminalGreen = Color(0xFF4CC38A);
+  static const Color sky = Color(0xFF9DDCFF);
+  static const Color butter = Color(0xFFFFE68C);
+  static const Color pink = Color(0xFFFFC9F0);
+  static const Color lime = Color(0xFFAFFF9B);
+  static const Color lilac = Color(0xFFE9CCFF);
+  static const Color cream = Color(0xFFFFF2CC);
+
+  /// Card fills, cycled through lists.
+  static const List<Color> pastels = [sky, butter, pink, lime, lilac];
 }

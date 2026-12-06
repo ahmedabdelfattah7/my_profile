@@ -2,147 +2,112 @@ import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
 import 'package:ahmed_abdelfattah/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// Colour roles used across the app:
-/// - `primary` / `onPrimary`: the gold fill of the main action.
-/// - `secondary`: accent used as text or ink (indices, active nav).
-/// - `tertiary`: the "live" status dot of current roles.
+/// One light theme. Colour roles:
+/// - `primary` / `onPrimary`: the black pill of the main action.
 /// - `onSurface` / `onSurfaceVariant` / `outline`: primary, secondary and
 ///   muted text.
-/// - `outlineVariant`: hairline borders.
-/// - `surfaceContainerHighest`: raised surfaces such as tags and hover.
+/// - `outlineVariant`: the black 1px outline of cards and pills.
 abstract final class AppTheme {
-  // Built once: theme getters used to rebuild ThemeData on every app build.
-  static final ThemeData light = _build(
-    brightness: Brightness.light,
-    background: AppColors.lightBackground,
-    surface: AppColors.lightSurface,
-    raised: AppColors.lightRaised,
-    text: AppColors.lightText,
-    textSecondary: AppColors.lightTextSecondary,
-    textMuted: AppColors.lightTextMuted,
-    accent: AppColors.gold,
-    accentInk: AppColors.goldInk,
-    positive: AppColors.lightPositive,
-  );
+  // Built once: a getter would rebuild ThemeData on every app build.
+  static final ThemeData light = _build();
 
-  static final ThemeData dark = _build(
-    brightness: Brightness.dark,
-    background: AppColors.darkBackground,
-    surface: AppColors.darkSurface,
-    raised: AppColors.darkRaised,
-    text: AppColors.darkText,
-    textSecondary: AppColors.darkTextSecondary,
-    textMuted: AppColors.darkTextMuted,
-    accent: AppColors.goldOnDark,
-    accentInk: AppColors.goldOnDark,
-    positive: AppColors.darkPositive,
-  );
-
-  static ThemeData _build({
-    required Brightness brightness,
-    required Color background,
-    required Color surface,
-    required Color raised,
-    required Color text,
-    required Color textSecondary,
-    required Color textMuted,
-    required Color accent,
-    required Color accentInk,
-    required Color positive,
-  }) {
-    final hairline = text.withValues(alpha: 0.1);
-    final colorScheme = ColorScheme(
-      brightness: brightness,
-      primary: accent,
-      onPrimary: AppColors.lightText,
-      secondary: accentInk,
-      onSecondary: background,
-      tertiary: positive,
-      onTertiary: background,
-      error: const Color(0xFFDC2626),
-      onError: Colors.white,
-      surface: surface,
-      onSurface: text,
-      onSurfaceVariant: textSecondary,
-      surfaceContainerHighest: raised,
-      outline: textMuted,
-      outlineVariant: hairline,
+  static ThemeData _build() {
+    const colorScheme = ColorScheme(
+      brightness: Brightness.light,
+      primary: AppColors.ink,
+      onPrimary: AppColors.paper,
+      secondary: AppColors.butter,
+      onSecondary: AppColors.ink,
+      tertiary: AppColors.lime,
+      onTertiary: AppColors.ink,
+      error: Color(0xFFC62828),
+      onError: AppColors.paper,
+      surface: AppColors.paper,
+      onSurface: AppColors.ink,
+      onSurfaceVariant: AppColors.inkSoft,
+      outline: AppColors.inkMuted,
+      outlineVariant: AppColors.ink,
     );
     final textTheme = AppTextStyles.textTheme(
-      primary: text,
-      secondary: textSecondary,
-      muted: textMuted,
+      primary: AppColors.ink,
+      secondary: AppColors.inkSoft,
+      muted: AppColors.inkMuted,
     );
-    final controlShape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(10),
-    );
-    const controlPadding = EdgeInsets.symmetric(horizontal: 20, vertical: 16);
+    const pill = StadiumBorder();
+    const pillPadding = EdgeInsets.symmetric(horizontal: 22, vertical: 14);
 
     return ThemeData(
       useMaterial3: true,
-      brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: background,
-      canvasColor: background,
+      scaffoldBackgroundColor: AppColors.paper,
+      canvasColor: AppColors.paper,
       textTheme: textTheme,
       splashFactory: InkSparkle.splashFactory,
-      hoverColor: text.withValues(alpha: 0.04),
-      focusColor: accent.withValues(alpha: 0.24),
-      dividerTheme: DividerThemeData(color: hairline, thickness: 1, space: 1),
+      hoverColor: AppColors.ink.withValues(alpha: 0.05),
+      focusColor: AppColors.sky.withValues(alpha: 0.6),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.ink,
+        thickness: 1,
+        space: 1,
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: accent,
-          foregroundColor: AppColors.lightText,
+          backgroundColor: AppColors.ink,
+          foregroundColor: AppColors.paper,
           minimumSize: const Size(0, 48),
-          padding: controlPadding,
-          shape: controlShape,
+          padding: pillPadding,
+          shape: pill,
           textStyle: textTheme.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: text,
+          foregroundColor: AppColors.ink,
+          backgroundColor: AppColors.paper,
           minimumSize: const Size(0, 48),
-          padding: controlPadding,
-          shape: controlShape,
-          side: BorderSide(color: text.withValues(alpha: 0.16)),
+          padding: pillPadding,
+          shape: pill,
+          side: const BorderSide(),
           textStyle: textTheme.labelLarge,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: text,
-          shape: controlShape,
+          foregroundColor: AppColors.ink,
+          shape: pill,
           textStyle: textTheme.labelMedium,
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
-        style: IconButton.styleFrom(foregroundColor: textSecondary),
+        style: IconButton.styleFrom(foregroundColor: AppColors.ink),
       ),
-      drawerTheme: DrawerThemeData(
-        backgroundColor: background,
-        width: 288,
-        shape: const RoundedRectangleBorder(),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.paper,
+        showDragHandle: true,
       ),
       tooltipTheme: TooltipThemeData(
         waitDuration: const Duration(milliseconds: 400),
-        textStyle: textTheme.bodySmall?.copyWith(color: background),
+        textStyle: textTheme.bodySmall?.copyWith(color: AppColors.paper),
         decoration: BoxDecoration(
-          color: text,
+          color: AppColors.ink,
           borderRadius: BorderRadius.circular(6),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: text,
-        contentTextStyle: textTheme.labelMedium?.copyWith(color: background),
-        shape: controlShape,
+        backgroundColor: AppColors.ink,
+        contentTextStyle: textTheme.labelMedium?.copyWith(
+          color: AppColors.paper,
+        ),
+        shape: const StadiumBorder(),
         width: 320,
       ),
       scrollbarTheme: ScrollbarThemeData(
         thickness: const WidgetStatePropertyAll(6),
         radius: const Radius.circular(3),
-        thumbColor: WidgetStatePropertyAll(text.withValues(alpha: 0.24)),
+        thumbColor: WidgetStatePropertyAll(
+          AppColors.ink.withValues(alpha: 0.3),
+        ),
       ),
     );
   }
