@@ -87,6 +87,7 @@ abstract final class PortfolioData {
           'Multi-biometric staff attendance tracking with business intelligence dashboard.',
       cover: AppAssets.followMetricCover,
       isFeatured: true,
+      appStoreUrl: 'https://apps.apple.com/eg/app/follow-metric/id6443722580',
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.NEN.FolowMetric',
     ),
@@ -124,12 +125,6 @@ abstract final class PortfolioData {
           'Flutter Web admin dashboard built with BLoC and Clean Architecture, with real-time analytics and English/Arabic RTL support.',
       cover: AppAssets.kitchCooksCover,
       webUrl: 'https://kitch-admin-dashboard.vercel.app',
-    ),
-    ProjectModel(
-      name: 'Better Hive',
-      description:
-          'Attendance and HR management system with biometric authentication.',
-      cover: AppAssets.betterHiveCover,
     ),
   ];
 

@@ -1,5 +1,5 @@
-/// Image paths. The photos and Better Hive's cover are placeholders until
-/// the real images replace the files at the same paths. Covers are 16:9.
+/// Image paths. The photos are placeholders until the real images replace
+/// the files at the same paths. Project covers are 16:9.
 abstract final class AppAssets {
   static const String heroPhoto = 'assets/images/me/hero.png';
   static const String aboutPhoto = 'assets/images/me/about.png';
@@ -15,5 +15,4 @@ abstract final class AppAssets {
   static const String kitchCooksCover = '$_projects/kitch_cooks.webp';
   static const String followMetricCover = '$_projects/follow_metric.webp';
   static const String masarCover = '$_projects/masar.webp';
-  static const String betterHiveCover = '$_projects/better_hive.webp';
 }
