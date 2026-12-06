@@ -1,8 +1,8 @@
-/// Image paths. The photos are placeholders until the real images replace
-/// the files at the same paths. Project covers are 16:9.
+/// Image paths. Project covers are 16:9; the hero photo is 5:4 and the
+/// About photo 4:5, matching their frames.
 abstract final class AppAssets {
-  static const String heroPhoto = 'assets/images/me/hero.png';
-  static const String aboutPhoto = 'assets/images/me/about.png';
+  static const String heroPhoto = 'assets/images/me/hero.webp';
+  static const String aboutPhoto = 'assets/images/me/about.webp';
 
   /// The CV, served from `web/` next to the app rather than bundled.
   static const String cvFile = 'cv.pdf';
