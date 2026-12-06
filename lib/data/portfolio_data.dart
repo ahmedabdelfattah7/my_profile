@@ -15,7 +15,7 @@ abstract final class PortfolioData {
       period: 'Sep 2024 – Present',
       isCurrent: true,
       highlights: [
-        r'Developed two core production mobile apps — My Tuba and Tuba Business — that served as the technical foundation for the company securing $8M in funding.',
+        r'Developed three core production mobile apps — My Tuba, Tuba Business and TubaPay — that served as the technical foundation for the company securing $8M in funding.',
         'Built real-time healthcare tracking and insurance management features for corporate and SME clients across iOS and Android.',
         'Integrated Firebase Auth, Firestore, FCM push notifications, and Crashlytics for real-time error monitoring and user engagement.',
         'Collaborated with cross-functional teams in Agile sprints; participated in code reviews enforcing SOLID principles and established design patterns.',
