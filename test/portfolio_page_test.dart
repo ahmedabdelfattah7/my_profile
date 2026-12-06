@@ -68,6 +68,11 @@ void main() {
     expect(kitch.period, isNull);
     expect(find.text('Remote'), findsWidgets);
     expect(find.text('30,000+ active users'), findsOneWidget);
+
+    // Every volunteering role is listed.
+    for (final role in PortfolioData.volunteering) {
+      expect(find.textContaining(role.company), findsOneWidget);
+    }
   });
 
   testWidgets('"Check more projects" reveals the rest of the apps', (

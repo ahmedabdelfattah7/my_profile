@@ -216,12 +216,23 @@ abstract final class PortfolioData {
       'Bachelor of Science in Computer Science';
   static const String educationSchool = 'Suez Canal University · Class of 2022';
 
-  static const ExperienceModel volunteering = ExperienceModel(
-    role: 'Technical Judge',
-    company: 'IEEE Victoris 4.0',
-    period: 'Sep 2025',
-    highlights: [
-      'Selected as a technical judge for a premier international engineering competition; evaluated software architecture, code quality, and business viability across 20+ student projects.',
-    ],
-  );
+  /// Volunteering roles, newest first.
+  static const List<ExperienceModel> volunteering = [
+    ExperienceModel(
+      role: 'Technical Judge',
+      company: 'IEEE Victoris 5.0',
+      period: '2026',
+      highlights: [
+        'Returned as a technical judge for the competition, hosted by IEEE Mansoura Student Branch, evaluating AI-powered app projects.',
+      ],
+    ),
+    ExperienceModel(
+      role: 'Technical Judge',
+      company: 'IEEE Victoris 4.0',
+      period: 'Sep 2025',
+      highlights: [
+        'Selected as a technical judge for a premier international engineering competition; evaluated software architecture, code quality, and business viability across 20+ student projects.',
+      ],
+    ),
+  ];
 }

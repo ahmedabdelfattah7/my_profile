@@ -124,8 +124,6 @@ class _AboutText extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final body = theme.textTheme.bodyLarge?.copyWith(fontSize: 18);
-    const volunteering = PortfolioData.volunteering;
-
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 620),
       child: Column(
@@ -139,14 +137,14 @@ class _AboutText extends StatelessWidget {
             detail: PortfolioData.educationSchool,
           ),
           const SizedBox(height: 20),
-          _Fact(
-            label: 'Volunteering',
-            title:
-                '${volunteering.role} at ${volunteering.company}'
-                ' · ${volunteering.period}',
-            detail: volunteering.highlights.first,
-          ),
-          const SizedBox(height: 20),
+          for (final (index, role) in PortfolioData.volunteering.indexed) ...[
+            _Fact(
+              label: index == 0 ? 'Volunteering' : null,
+              title: '${role.role} at ${role.company} · ${role.period}',
+              detail: role.highlights.first,
+            ),
+            const SizedBox(height: 20),
+          ],
           _Fact(
             label: 'How I work',
             title: PortfolioData.softSkills.join(' · '),
@@ -160,9 +158,10 @@ class _AboutText extends StatelessWidget {
 }
 
 class _Fact extends StatelessWidget {
-  const _Fact({required this.label, required this.title, this.detail});
+  const _Fact({required this.title, this.label, this.detail});
 
-  final String label;
+  /// Shown above the title; omitted for later entries of the same group.
+  final String? label;
   final String title;
   final String? detail;
 
@@ -172,8 +171,10 @@ class _Fact extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: theme.textTheme.labelSmall),
-        const SizedBox(height: 4),
+        if (label case final label?) ...[
+          Text(label, style: theme.textTheme.labelSmall),
+          const SizedBox(height: 4),
+        ],
         Text(title, style: theme.textTheme.titleLarge),
         if (detail case final detail?) ...[
           const SizedBox(height: 4),
