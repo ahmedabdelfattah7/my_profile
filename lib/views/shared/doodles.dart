@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:ahmed_abdelfattah/core/theme/app_colors.dart';
@@ -84,10 +85,15 @@ class DoodleArrow extends StatelessWidget {
 class _ArrowPainter extends CustomPainter {
   const _ArrowPainter();
 
+  /// Length of each side of the head, and its angle off the line.
+  static const double _headLength = 10;
+  static const double _headAngle = 0.5;
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
+    final control = Offset(w * 0.45, h * 0.9);
     final end = Offset(w * 0.9, h * 0.78);
     final paint = Paint()
       ..color = AppColors.ink
@@ -95,18 +101,28 @@ class _ArrowPainter extends CustomPainter {
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
+
+    // The head follows the direction the curve arrives in, which is the
+    // line from its last control point to its end.
+    final back = control - end;
+    final backAngle = math.atan2(back.dy, back.dx);
+    Offset side(double turn) =>
+        end + Offset.fromDirection(backAngle + turn, _headLength);
+    final left = side(_headAngle);
+    final right = side(-_headAngle);
+
     canvas
       ..drawPath(
         Path()
           ..moveTo(w * 0.12, h * 0.04)
-          ..cubicTo(w * 0.05, h * 0.55, w * 0.45, h * 0.9, end.dx, end.dy),
+          ..cubicTo(w * 0.05, h * 0.55, control.dx, control.dy, end.dx, end.dy),
         paint,
       )
       ..drawPath(
         Path()
-          ..moveTo(end.dx - w * 0.2, end.dy - h * 0.02)
+          ..moveTo(left.dx, left.dy)
           ..lineTo(end.dx, end.dy)
-          ..lineTo(end.dx - w * 0.06, end.dy - h * 0.3),
+          ..lineTo(right.dx, right.dy),
         paint,
       );
   }
