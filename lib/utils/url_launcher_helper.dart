@@ -14,7 +14,7 @@ abstract final class UrlLauncherHelper {
   static Future<void> openPhone(String phone) =>
       _launch(Uri(scheme: 'tel', path: phone.replaceAll(' ', '')));
 
-  /// Opens a file deployed next to the app, such as `cv.pdf`, in a new tab.
+  /// Opens a file deployed next to the app, such as the CV PDF, in a new tab.
   ///
   /// On the web [fileName] stays relative, so the browser resolves it
   /// against the page's base href under any deployment path. Elsewhere it

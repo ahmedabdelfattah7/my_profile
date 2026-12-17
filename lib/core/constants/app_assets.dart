@@ -5,7 +5,7 @@ abstract final class AppAssets {
   static const String aboutPhoto = 'assets/images/me/about.webp';
 
   /// The CV, served from `web/` next to the app rather than bundled.
-  static const String cvFile = 'cv.pdf';
+  static const String cvFile = 'ahmed_abdelfattah_flutter_developer.pdf';
 
   static const String _projects = 'assets/images/projects';
   static const String myTubaCover = '$_projects/my_tuba.webp';
