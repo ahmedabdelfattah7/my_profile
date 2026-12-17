@@ -61,9 +61,9 @@ void main() {
   });
 
   test('openPhone drops the spaces', () async {
-    await UrlLauncherHelper.openPhone('+20 155 076 9320');
+    await UrlLauncherHelper.openPhone('+20 155 789 4987');
 
-    expect(launcher.launched.single.url, 'tel:+201550769320');
+    expect(launcher.launched.single.url, 'tel:+201557894987');
   });
 
   test('openSiteFile points at the deployed site outside the web', () async {
@@ -73,6 +73,6 @@ void main() {
   });
 
   test('the WhatsApp link holds only the digits of the phone', () {
-    expect(AppStrings.whatsappUrl, 'https://wa.me/201550769320');
+    expect(AppStrings.whatsappUrl, 'https://wa.me/201557894987');
   });
 }

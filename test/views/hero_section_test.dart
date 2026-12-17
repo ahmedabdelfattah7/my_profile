@@ -30,7 +30,7 @@ void main() {
     await tester.tap(find.text('See my CV'));
     await tester.pump();
 
-    expect(launcher.launched.single.url, '${AppStrings.siteUrl}cv.pdf');
+    expect(launcher.launched.single.url, '${AppStrings.siteUrl}ahmed_abdelfattah_flutter_developer.pdf');
   });
 
   testWidgets('"See my Projects" goes to the projects', (tester) async {

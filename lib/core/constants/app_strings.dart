@@ -8,7 +8,7 @@ abstract final class AppStrings {
   static const String siteUrl = 'https://ahmedabdelfattah7.vercel.app/';
 
   static const String email = 'ahmadabdelfattahahmad97@gmail.com';
-  static const String phone = '+20 155 076 9320';
+  static const String phone = '+20 155 789 4987';
   static const String location = 'Cairo, Egypt';
   static const String linkedinUrl =
       'https://www.linkedin.com/in/ahmad-abdelfattah';
