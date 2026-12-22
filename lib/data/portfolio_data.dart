@@ -26,7 +26,7 @@ abstract final class PortfolioData {
       company: 'Kitch',
       location: 'Remote',
       highlights: [
-        'Architected the recipe discovery and meal planning app, serving 30,000+ active users on App Store and Google Play.',
+        'Architected the recipe discovery and meal planning app, with 55,000+ downloads on App Store and Google Play.',
         'Led full migration of legacy codebase to Clean Architecture with GetX state management, significantly improving scalability and reducing technical debt.',
         'Optimized UI performance and resolved rendering bottlenecks to improve app stability under increased user traffic.',
         'Integrated AppsFlyer SDK for attribution and deep-link handling; set up Flutter Flavors for dev/staging/production environment separation.',
@@ -74,7 +74,7 @@ abstract final class PortfolioData {
       description:
           'Recipe discovery, meal planning, and personalized recommendation app. Led the full architecture migration.',
       cover: AppAssets.kitchCover,
-      metric: '30,000+ active users',
+      metric: '55,000+ downloads',
       isFeatured: true,
       appStoreUrl:
           'https://apps.apple.com/eg/app/kitch-%D9%83%D9%8A%D8%AA%D8%B4/id6743743762',

@@ -67,7 +67,7 @@ void main() {
     );
     expect(kitch.period, isNull);
     expect(find.text('Remote'), findsWidgets);
-    expect(find.text('30,000+ active users'), findsOneWidget);
+    expect(find.text('55,000+ downloads'), findsOneWidget);
 
     // Every volunteering role is listed.
     for (final role in PortfolioData.volunteering) {

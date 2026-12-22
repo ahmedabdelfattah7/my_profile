@@ -23,7 +23,7 @@ abstract final class AppStrings {
   static const String summary =
       'Flutter Developer with 4+ years building production-grade iOS and '
       r'Android apps. Key technical contributor to the Tuba ecosystem ($8M '
-      'funding) and architect of Kitch, serving 30,000+ active users. Skilled '
+      'funding) and architect of Kitch, with 55,000+ downloads. Skilled '
       'in Clean Architecture, BLoC/GetX, Firebase, and CI/CD — delivering '
       'scalable mobile products across diverse domains.';
 

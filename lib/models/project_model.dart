@@ -21,7 +21,7 @@ class ProjectModel {
   /// Asset path of the cover image.
   final String cover;
 
-  /// One verified figure worth a badge, such as "30,000+ active users".
+  /// One verified figure worth a badge, such as "55,000+ downloads".
   final String? metric;
 
   /// Shown in the first row; the rest appear behind "Check more projects".

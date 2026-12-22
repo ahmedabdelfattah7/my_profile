@@ -94,8 +94,8 @@ void main() {
 
     test('show the Kitch user count, and only the current one', () {
       final kitch = projects.singleWhere((p) => p.name == 'Kitch');
-      expect(kitch.metric, '30,000+ active users');
-      expect(AppStrings.summary, contains('30,000+'));
+      expect(kitch.metric, '55,000+ downloads');
+      expect(AppStrings.summary, contains('55,000+'));
       expect(AppStrings.summary, isNot(contains('25,000+')));
     });
 
