@@ -51,7 +51,7 @@ void main() {
       await _pump(tester, _card);
       await tester.pump(const Duration(milliseconds: 700));
 
-      final counting = find.textContaining(RegExp(r'^[\d,]+\+ active users$'));
+      final counting = find.textContaining(RegExp(r'^[\d,]+\+ downloads$'));
       final midway = tester.widgetList<Text>(counting).last.data!;
       expect(midway, isNot('55,000+ downloads'));
       final badge = find.ancestor(
