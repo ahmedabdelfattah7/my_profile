@@ -124,7 +124,7 @@ class _Badge extends StatelessWidget {
   }
 }
 
-/// Text such as "30,000+ active users" whose number counts up while the
+/// Text such as "55,000+ downloads" whose number counts up while the
 /// nearest [Reveal] runs. Keeps the final width throughout, so the badge
 /// never resizes.
 class _CountUp extends StatelessWidget {
@@ -135,7 +135,7 @@ class _CountUp extends StatelessWidget {
 
   static final RegExp _number = RegExp(r'^(\d[\d,]*)(.*)$');
 
-  /// Groups thousands with commas: 30000 becomes "30,000".
+  /// Groups thousands with commas: 55000 becomes "55,000".
   static String _grouped(int value) => value.toString().replaceAllMapped(
     RegExp(r'\B(?=(\d{3})+(?!\d))'),
     (_) => ',',

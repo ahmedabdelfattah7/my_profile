@@ -13,7 +13,7 @@ const _project = ProjectModel(
   name: 'App',
   description: 'An app.',
   cover: AppAssets.kitchCover,
-  metric: '30,000+ active users',
+  metric: '55,000+ downloads',
   appStoreUrl: 'https://apps.apple.com/app/id1',
 );
 
@@ -51,9 +51,9 @@ void main() {
       await _pump(tester, _card);
       await tester.pump(const Duration(milliseconds: 700));
 
-      final counting = find.textContaining(RegExp(r'^[\d,]+\+ active users$'));
+      final counting = find.textContaining(RegExp(r'^[\d,]+\+ downloads$'));
       final midway = tester.widgetList<Text>(counting).last.data!;
-      expect(midway, isNot('30,000+ active users'));
+      expect(midway, isNot('55,000+ downloads'));
       final badge = find.ancestor(
         of: counting.last,
         matching: find.byType(DecoratedBox),
@@ -61,7 +61,7 @@ void main() {
       final midwaySize = tester.getSize(badge.first);
 
       await tester.pumpAndSettle();
-      expect(find.text('30,000+ active users'), findsOneWidget);
+      expect(find.text('55,000+ downloads'), findsOneWidget);
       expect(tester.getSize(badge.first), midwaySize);
     });
   });
@@ -111,7 +111,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('30,000+ active users'), findsOneWidget);
+    expect(find.text('55,000+ downloads'), findsOneWidget);
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
 }
